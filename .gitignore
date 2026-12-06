@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+TestResults/
+coverage/
+node_modules/
+.next/
+dist/
+playwright-report/
+test-results/
+.env
+.DS_Store

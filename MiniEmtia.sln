@@ -1,0 +1,61 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{8BEB0DC6-9B2A-46B3-900F-AF08EC961AD1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{1B9C396C-1A07-4F93-84BD-CBEDEBF7ECEB}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MiniEmtia.Domain", "src\MiniEmtia.Domain\MiniEmtia.Domain.csproj", "{5E16416C-F1CC-4252-8F82-18048FDD9F47}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MiniEmtia.Application", "src\MiniEmtia.Application\MiniEmtia.Application.csproj", "{2C139132-BB47-4E28-BB9B-9ACDC6234452}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MiniEmtia.Infrastructure", "src\MiniEmtia.Infrastructure\MiniEmtia.Infrastructure.csproj", "{5CFB8C10-A6A7-4A4D-AA48-77C4BDEA2A9F}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MiniEmtia.Api", "src\MiniEmtia.Api\MiniEmtia.Api.csproj", "{43FD7E3A-8CAC-4E88-96E9-C3A3E64390F4}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MiniEmtia.UnitTests", "tests\MiniEmtia.UnitTests\MiniEmtia.UnitTests.csproj", "{FFA4815F-5881-4046-B809-F1B38E4C6713}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MiniEmtia.IntegrationTests", "tests\MiniEmtia.IntegrationTests\MiniEmtia.IntegrationTests.csproj", "{F5315097-4D4D-4635-B887-3A9ADF035D5E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5E16416C-F1CC-4252-8F82-18048FDD9F47}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E16416C-F1CC-4252-8F82-18048FDD9F47}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E16416C-F1CC-4252-8F82-18048FDD9F47}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E16416C-F1CC-4252-8F82-18048FDD9F47}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2C139132-BB47-4E28-BB9B-9ACDC6234452}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2C139132-BB47-4E28-BB9B-9ACDC6234452}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2C139132-BB47-4E28-BB9B-9ACDC6234452}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2C139132-BB47-4E28-BB9B-9ACDC6234452}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5CFB8C10-A6A7-4A4D-AA48-77C4BDEA2A9F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5CFB8C10-A6A7-4A4D-AA48-77C4BDEA2A9F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5CFB8C10-A6A7-4A4D-AA48-77C4BDEA2A9F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5CFB8C10-A6A7-4A4D-AA48-77C4BDEA2A9F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{43FD7E3A-8CAC-4E88-96E9-C3A3E64390F4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{43FD7E3A-8CAC-4E88-96E9-C3A3E64390F4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{43FD7E3A-8CAC-4E88-96E9-C3A3E64390F4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{43FD7E3A-8CAC-4E88-96E9-C3A3E64390F4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FFA4815F-5881-4046-B809-F1B38E4C6713}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FFA4815F-5881-4046-B809-F1B38E4C6713}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FFA4815F-5881-4046-B809-F1B38E4C6713}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FFA4815F-5881-4046-B809-F1B38E4C6713}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F5315097-4D4D-4635-B887-3A9ADF035D5E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5315097-4D4D-4635-B887-3A9ADF035D5E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5315097-4D4D-4635-B887-3A9ADF035D5E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5315097-4D4D-4635-B887-3A9ADF035D5E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{5E16416C-F1CC-4252-8F82-18048FDD9F47} = {8BEB0DC6-9B2A-46B3-900F-AF08EC961AD1}
+		{2C139132-BB47-4E28-BB9B-9ACDC6234452} = {8BEB0DC6-9B2A-46B3-900F-AF08EC961AD1}
+		{5CFB8C10-A6A7-4A4D-AA48-77C4BDEA2A9F} = {8BEB0DC6-9B2A-46B3-900F-AF08EC961AD1}
+		{43FD7E3A-8CAC-4E88-96E9-C3A3E64390F4} = {8BEB0DC6-9B2A-46B3-900F-AF08EC961AD1}
+		{FFA4815F-5881-4046-B809-F1B38E4C6713} = {1B9C396C-1A07-4F93-84BD-CBEDEBF7ECEB}
+		{F5315097-4D4D-4635-B887-3A9ADF035D5E} = {1B9C396C-1A07-4F93-84BD-CBEDEBF7ECEB}
+	EndGlobalSection
+EndGlobal

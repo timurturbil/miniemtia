@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\MiniEmtia.Domain\MiniEmtia.Domain.csproj" />
+  </ItemGroup>
+</Project>
