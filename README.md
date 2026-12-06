@@ -4,7 +4,7 @@ Küçük bir B2B emtia pazaryeri: satıcı ilan açar, alıcı sipariş verir, s
 Amaç; ASP.NET Core, EF Core, Keycloak, Next.js ve test/CI pratiklerini uçtan uca göstermek.
 
 ## Teknolojiler
-- **Backend:** .NET 8, ASP.NET Core Web API, Clean Architecture
+- **Backend:** .NET 10, ASP.NET Core Web API, Clean Architecture
 - **Veri:** EF Core, SQL Server
 - **Kimlik:** Keycloak (OIDC / JWT)
 - **Frontend:** Next.js, React, Tailwind, shadcn/ui · Legacy admin: Vue + Bootstrap

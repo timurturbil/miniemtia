@@ -4,6 +4,6 @@
     <ProjectReference Include="..\MiniEmtia.Infrastructure\MiniEmtia.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.9.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="9.*" />
   </ItemGroup>
 </Project>
