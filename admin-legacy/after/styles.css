@@ -1,0 +1,4 @@
+[v-cloak] { display: none; }
+.search { max-width: 320px; }
+.stock-low > td { background: #fff4e5; }
+.stock-out > td { background: #fde2e1; }

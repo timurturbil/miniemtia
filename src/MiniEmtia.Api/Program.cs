@@ -23,6 +23,10 @@ builder.Services.AddHealthChecks();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
+    policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod()));
+
 builder.Services.AddKeycloakAuthentication(auth, builder.Environment);
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentUser, HttpCurrentUser>();
@@ -49,6 +53,7 @@ if (app.Environment.IsDevelopment())
     });
 }
 
+app.UseCors();             // izinli kaynaklar (ör. legacy admin, 8090)
 app.UseAuthentication();   // kim? (token doğrulama)
 app.UseAuthorization();    // yetkisi var mı? (rol/policy)
 
