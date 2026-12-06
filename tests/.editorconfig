@@ -1,0 +1,6 @@
+# Test projelerine özel kurallar (kök .editorconfig'e eklenir)
+[*.cs]
+# Test adları cümle gibi okunsun: Stoktan_fazla_siparis_422_doner
+dotnet_diagnostic.CA1707.severity = none
+# xUnit'te koleksiyon sınıfları geleneksel olarak "...Collection" diye biter
+dotnet_diagnostic.CA1711.severity = none

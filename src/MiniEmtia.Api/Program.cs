@@ -1,9 +1,11 @@
 using System.Globalization;
+using Microsoft.EntityFrameworkCore;
 using MiniEmtia.Api.ErrorHandling;
 using MiniEmtia.Api.Identity;
 using MiniEmtia.Application;
 using MiniEmtia.Application.Abstractions;
 using MiniEmtia.Infrastructure;
+using MiniEmtia.Infrastructure.Persistence;
 
 // Sayı/tarih biçimi makinenin diline (ör. Türkçe: virgül) göre değişmesin.
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
@@ -38,6 +40,13 @@ builder.Services.AddInfrastructure(
     ?? throw new InvalidOperationException("ConnectionStrings:Default tanımlı değil."));
 
 var app = builder.Build();
+
+// Docker Compose / CI gibi ortamlarda veritabanını açılışta günceller. Lokal geliştirmede kapalı.
+if (app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
+{
+    using var scope = app.Services.CreateScope();
+    await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
+}
 
 // --- Middleware hattı (sıra önemli) ---
 app.UseExceptionHandler();
