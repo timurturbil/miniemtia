@@ -33,6 +33,8 @@ public sealed class Order : Entity
             throw new DomainException("Satıcı kendi ilanından sipariş veremez.");
         if (_items.Any(i => i.ListingId == listing.Id))
             throw new DomainException("Aynı ilan siparişe iki kez eklenemez.");
+        if (_items.Count > 0 && _items[0].UnitPrice.Currency != listing.UnitPrice.Currency)
+            throw new DomainException("Bir siparişteki tüm kalemler aynı para biriminde olmalı.");
 
         listing.DecreaseStock(quantity);
         _items.Add(new OrderItem(listing.Id, quantity, listing.UnitPrice));

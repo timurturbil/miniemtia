@@ -1,17 +1,42 @@
+using System.Globalization;
+using MiniEmtia.Api.ErrorHandling;
+using MiniEmtia.Api.Identity;
+using MiniEmtia.Application;
+using MiniEmtia.Application.Abstractions;
 using MiniEmtia.Infrastructure;
+
+// Sayı/tarih biçimi makinenin diline (ör. Türkçe: virgül) göre değişmesin.
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// --- Servis kayıtları (DI) ---
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+    if (builder.Environment.IsDevelopment())
+        options.OperationFilter<DevUserHeaderOperationFilter>();
+});
 builder.Services.AddHealthChecks();
 
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUser, HttpCurrentUser>();
+builder.Services.AddSingleton(TimeProvider.System);
+
+builder.Services.AddApplication();
 builder.Services.AddInfrastructure(
     builder.Configuration.GetConnectionString("Default")
     ?? throw new InvalidOperationException("ConnectionStrings:Default tanımlı değil."));
 
 var app = builder.Build();
+
+// --- Middleware hattı (sıra önemli) ---
+app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
