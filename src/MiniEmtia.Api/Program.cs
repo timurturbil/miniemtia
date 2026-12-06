@@ -11,19 +11,19 @@ CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var auth = builder.Configuration.GetSection(AuthOptions.SectionName).Get<AuthOptions>()
+    ?? throw new InvalidOperationException("Auth ayarları eksik.");
+
 // --- Servis kayıtları (DI) ---
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(options =>
-{
-    if (builder.Environment.IsDevelopment())
-        options.OperationFilter<DevUserHeaderOperationFilter>();
-});
+builder.Services.AddSwaggerGen(options => options.AddKeycloakSecurity(auth));
 builder.Services.AddHealthChecks();
 
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
+builder.Services.AddKeycloakAuthentication(auth, builder.Environment);
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentUser, HttpCurrentUser>();
 builder.Services.AddSingleton(TimeProvider.System);
@@ -41,8 +41,16 @@ app.UseExceptionHandler();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(options =>
+    {
+        options.OAuthClientId(auth.SwaggerClientId);
+        options.OAuthUsePkce();
+        options.OAuthScopes("openid");
+    });
 }
+
+app.UseAuthentication();   // kim? (token doğrulama)
+app.UseAuthorization();    // yetkisi var mı? (rol/policy)
 
 app.MapControllers();
 app.MapHealthChecks("/health");

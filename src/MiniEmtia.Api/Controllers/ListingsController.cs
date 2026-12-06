@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using MiniEmtia.Api.Identity;
 using MiniEmtia.Application.Common;
 using MiniEmtia.Application.Listings;
 
@@ -22,8 +24,11 @@ public sealed class ListingsController(ListingService listings) : ControllerBase
         listings.GetAsync(id, cancellationToken);
 
     [HttpPost]
+    [Authorize(Policy = Policies.Seller)]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
     public async Task<IActionResult> Create(CreateListingRequest request, CancellationToken cancellationToken)
     {

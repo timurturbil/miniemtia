@@ -12,7 +12,9 @@ services:
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.0
-    command: start-dev
+    command: start-dev --import-realm
+    volumes:
+      - ./deploy/keycloak:/opt/keycloak/data/import:ro
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: admin
@@ -26,6 +28,9 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__Default: "Server=db,1433;Database=MiniEmtia;User Id=sa;Password=Your_strong_Passw0rd;TrustServerCertificate=True"
+      # Token'ı tarayıcı localhost:8081'den alır (issuer), API ise anahtarları container ağından çeker.
+      Auth__Authority: "http://localhost:8081/realms/miniemtia"
+      Auth__MetadataAddress: "http://keycloak:8080/realms/miniemtia/.well-known/openid-configuration"
     ports:
       - "5080:8080"
     depends_on:

@@ -1,10 +1,15 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using MiniEmtia.Api.Identity;
 using MiniEmtia.Application.Orders;
 
 namespace MiniEmtia.Api.Controllers;
 
 [ApiController]
 [Route("api/orders")]
+[Authorize(Policy = Policies.Buyer)]
+[ProducesResponseType(StatusCodes.Status401Unauthorized)]
+[ProducesResponseType(StatusCodes.Status403Forbidden)]
 public sealed class OrdersController(OrderService orders) : ControllerBase
 {
     [HttpPost]
