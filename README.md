@@ -1,5 +1,7 @@
 # MiniEmtia
 
+[![CI](https://github.com/timurturbil/miniemtia/actions/workflows/ci.yml/badge.svg)](https://github.com/timurturbil/miniemtia/actions/workflows/ci.yml)
+
 Küçük bir B2B emtia pazaryeri: satıcı ilan açar, alıcı sipariş verir, stok düşer.
 İş kuralları bilerek az; amaç modern bir .NET + React projesinin uçtan uca nasıl kurulduğunu,
 test edildiğini ve dağıtıldığını göstermek.
