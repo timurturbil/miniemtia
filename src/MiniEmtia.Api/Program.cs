@@ -45,7 +45,16 @@ var app = builder.Build();
 if (app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
 {
     using var scope = app.Services.CreateScope();
-    await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await db.Database.MigrateAsync();
+
+    // Hazır imajla kurulumda: veritabanı boşsa örnek ilanları yükle (mevcut veriye dokunmaz).
+    var seedFile = app.Configuration["Database:SeedFile"];
+    if (!string.IsNullOrEmpty(seedFile) && File.Exists(seedFile) && !await db.Listings.AnyAsync())
+    {
+        var lines = await File.ReadAllLinesAsync(seedFile);
+        await db.Database.ExecuteSqlRawAsync(string.Join('\n', lines.Where(l => l.Trim() != "GO")));
+    }
 }
 
 // --- Middleware hattı (sıra önemli) ---

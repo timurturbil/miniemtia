@@ -70,13 +70,28 @@ jobs:
           path: e2e/playwright-report
 
   publish:
-    name: CD · API imajını GHCR'a gönder
+    name: CD · ${{ matrix.image }} imajını GHCR'a gönder
     needs: [e2e]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
+    strategy:
+      matrix:
+        include:
+          - image: miniemtia-api
+            context: .
+            file: src/MiniEmtia.Api/Dockerfile
+          - image: miniemtia-web
+            context: web
+            file: web/Dockerfile
+          - image: miniemtia-keycloak
+            context: deploy/keycloak
+            file: deploy/keycloak/Dockerfile
+          - image: miniemtia-nginx
+            context: .
+            file: deploy/nginx/Dockerfile
     steps:
       - uses: actions/checkout@v4
       - uses: docker/login-action@v3
@@ -86,9 +101,10 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/build-push-action@v6
         with:
-          context: .
-          file: src/MiniEmtia.Api/Dockerfile
+          context: ${{ matrix.context }}
+          file: ${{ matrix.file }}
+          build-args: API_URL=http://api:8080
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/miniemtia-api:latest
-            ghcr.io/${{ github.repository_owner }}/miniemtia-api:${{ github.sha }}
+            ghcr.io/${{ github.repository_owner }}/${{ matrix.image }}:latest
+            ghcr.io/${{ github.repository_owner }}/${{ matrix.image }}:${{ github.sha }}

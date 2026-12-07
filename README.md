@@ -32,7 +32,15 @@ deploy/                     # nginx ve keycloak (realm) ayarları
 docs/                       # ADR'ler ve test stratejisi
 ```
 
-## Hızlı başlangıç (tüm sistem Docker'da)
+## Kaynak kod olmadan kurulum (hazır imajlar)
+Sadece Docker gerekir; imajlar GitHub Container Registry'den çekilir, örnek ilanlar otomatik yüklenir.
+```bash
+curl -O https://raw.githubusercontent.com/timurturbil/miniemtia/main/docker-compose.release.yml
+docker compose -f docker-compose.release.yml up -d
+```
+→ http://localhost:3000 · İmajlar: `miniemtia-api`, `miniemtia-web`, `miniemtia-keycloak` (realm dahil), `miniemtia-nginx` (stok paneli dahil)
+
+## Hızlı başlangıç (kaynak koddan, tüm sistem Docker'da)
 ```bash
 docker compose up -d --build
 ```
