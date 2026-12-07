@@ -41,6 +41,15 @@ docker compose up -d --build
 Test kullanıcıları (şifre = kullanıcı adı): `satici1` (satıcı), `alici1`, `alici2` (alıcı), `tuccar1` (ikisi de).
 
 ## Lokal geliştirme
+Tek komut (db + Keycloak Docker'da, API ve web hot reload ile):
+```bash
+./dev.sh
+```
+Örnek veri (TÜM ilan ve siparişleri silip 13 ilan ekler):
+```bash
+./seed.sh
+```
+Ya da adım adım:
 ```bash
 docker compose up -d db keycloak
 dotnet tool restore

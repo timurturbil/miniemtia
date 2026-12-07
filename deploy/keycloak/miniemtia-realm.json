@@ -112,6 +112,7 @@
   ],
   "users": [
     {
+      "id": "5e11e000-0000-4000-8000-000000000001",
       "username": "satici1",
       "enabled": true,
       "email": "satici1@miniemtia.local",
@@ -130,6 +131,7 @@
       ]
     },
     {
+      "id": "b0e0b000-0000-4000-8000-000000000001",
       "username": "alici1",
       "enabled": true,
       "email": "alici1@miniemtia.local",
@@ -148,6 +150,7 @@
       ]
     },
     {
+      "id": "b0e0b000-0000-4000-8000-000000000002",
       "username": "alici2",
       "enabled": true,
       "email": "alici2@miniemtia.local",
@@ -166,6 +169,7 @@
       ]
     },
     {
+      "id": "7cca7000-0000-4000-8000-000000000001",
       "username": "tuccar1",
       "enabled": true,
       "email": "tuccar1@miniemtia.local",

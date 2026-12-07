@@ -4,13 +4,18 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useAuth } from "react-oidc-context";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowLeft, CalendarClock, CheckCircle2, LogIn } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ErrorAlert } from "@/components/ui/alert";
+import { Notice } from "@/components/notice";
+import { PageSpinner } from "@/components/spinner";
 import { api, ApiError } from "@/lib/api";
 import { formatMoney } from "@/lib/utils";
 import type { Order } from "@/lib/types";
+
+const statusLabel: Record<string, string> = { Confirmed: "Onaylandı", Pending: "Bekliyor" };
 
 // Client Component: sipariş kişiye özel, token tarayıcıda olduğu için burada çekiliyor.
 export default function OrderPage() {
@@ -26,51 +31,65 @@ export default function OrderPage() {
       .catch((e) => setError(e instanceof ApiError ? e.message : "Sipariş yüklenemedi."));
   }, [id, auth.user]);
 
-  if (auth.isLoading) return null;
-  if (!auth.isAuthenticated) return <p className="text-slate-600">Siparişi görmek için giriş yapın.</p>;
-  if (error) return <ErrorAlert message={error} />;
-  if (!order) return <p className="text-slate-500">Yükleniyor...</p>;
+  if (auth.isLoading) return <PageSpinner />;
+  if (!auth.isAuthenticated) {
+    return (
+      <Notice icon={LogIn} title="Siparişi görmek için giriş yapın.">
+        <Button onClick={() => auth.signinRedirect({ state: { returnTo: `/orders/${id}` } })}>Oturum aç</Button>
+      </Notice>
+    );
+  }
+  if (error) return <ErrorAlert message={error} className="mx-auto max-w-xl" />;
+  if (!order) return <PageSpinner />;
 
   return (
-    <Card className="mx-auto max-w-lg">
-      <CardHeader>
-        <div className="flex items-center gap-2 text-green-700">
-          <CheckCircle2 className="size-5" />
-          <span className="text-sm font-medium">Sipariş alındı</span>
+    <div className="mx-auto max-w-xl space-y-4">
+      <Card className="overflow-hidden">
+        <div className="flex items-center gap-3 bg-emerald-50 px-6 py-4 text-emerald-800">
+          <CheckCircle2 className="size-6" />
+          <div>
+            <p className="font-semibold">Sipariş alındı</p>
+            <p className="text-sm text-emerald-700">Stok sizin için ayrıldı.</p>
+          </div>
         </div>
-        <CardTitle className="text-xl">Sipariş #{order.id}</CardTitle>
-        <p className="text-sm text-slate-500">{new Date(order.createdAt).toLocaleString("tr-TR")}</p>
-      </CardHeader>
-      <CardContent>
-        <table className="w-full text-sm">
-          <thead className="text-left text-slate-500">
-            <tr>
-              <th className="py-1 font-normal">İlan</th>
-              <th className="py-1 font-normal">Miktar</th>
-              <th className="py-1 text-right font-normal">Tutar</th>
-            </tr>
-          </thead>
-          <tbody>
+        <CardHeader className="flex-row items-start justify-between space-y-0 sm:flex">
+          <div className="space-y-1">
+            <CardTitle className="text-xl">Sipariş #{order.id}</CardTitle>
+            <p className="flex items-center gap-1.5 text-sm text-slate-500">
+              <CalendarClock className="size-4" />
+              {new Date(order.createdAt).toLocaleString("tr-TR", { dateStyle: "long", timeStyle: "short" })}
+            </p>
+          </div>
+          <Badge tone="success">{statusLabel[order.status] ?? order.status}</Badge>
+        </CardHeader>
+        <CardContent>
+          <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
             {order.lines.map((line) => (
-              <tr key={line.listingId} className="border-t border-slate-100">
-                <td className="py-2">
-                  <Link href={`/listings/${line.listingId}`} className="text-brand hover:underline">
-                    #{line.listingId}
+              <li key={line.listingId} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
+                <div>
+                  <Link href={`/listings/${line.listingId}`} className="font-medium text-brand-light hover:underline">
+                    İlan #{line.listingId}
                   </Link>
-                </td>
-                <td className="py-2">
-                  {line.quantity} × {formatMoney(line.unitPrice, order.currency)}
-                </td>
-                <td className="py-2 text-right">{formatMoney(line.lineTotal, order.currency)}</td>
-              </tr>
+                  <p className="text-slate-500">
+                    {line.quantity} × {formatMoney(line.unitPrice, order.currency)}
+                  </p>
+                </div>
+                <span className="font-medium">{formatMoney(line.lineTotal, order.currency)}</span>
+              </li>
             ))}
-          </tbody>
-        </table>
-      </CardContent>
-      <CardFooter className="justify-between">
-        <Badge>{order.status}</Badge>
-        <span className="text-lg font-semibold">{formatMoney(order.total, order.currency)}</span>
-      </CardFooter>
-    </Card>
+          </ul>
+        </CardContent>
+        <CardFooter className="justify-between bg-slate-50">
+          <span className="text-sm text-slate-500">Toplam</span>
+          <span className="text-2xl font-bold tracking-tight">{formatMoney(order.total, order.currency)}</span>
+        </CardFooter>
+      </Card>
+
+      <Button asChild variant="ghost">
+        <Link href="/">
+          <ArrowLeft /> İlanlara dön
+        </Link>
+      </Button>
+    </div>
   );
 }

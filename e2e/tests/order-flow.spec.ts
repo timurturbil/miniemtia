@@ -24,7 +24,7 @@ test("satıcı ilan açar, alıcı sipariş verir, stok düşer", async ({ page 
 
   // 3) Stok 10'dan 7'ye düşmüş olmalı
   await page.goto(listingUrl);
-  await expect(page.locator("dd").nth(1)).toHaveText("7 ton");
+  await expect(page.getByTestId("stock")).toHaveText("7 ton");
 });
 
 test("alıcı 'İlan aç' butonunu görmez", async ({ page }) => {

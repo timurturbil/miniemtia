@@ -1,11 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: oklch(0.42 0.11 250);
+  /* Çelik laciverti + erimiş metal turuncusu */
+  --color-brand: oklch(0.3 0.06 255);
+  --color-brand-light: oklch(0.42 0.08 255);
   --color-brand-foreground: oklch(0.98 0 0);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-accent: oklch(0.78 0.16 70);
+  --color-accent-foreground: oklch(0.22 0.03 60);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
 }
 
 body {
   @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+/* Hero arka planındaki ince ızgara */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
